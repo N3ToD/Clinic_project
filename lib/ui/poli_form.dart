@@ -1,3 +1,5 @@
+import 'package:clinic_project/model/poli.dart';
+import 'package:clinic_project/ui/poli_detail.dart';
 import 'package:flutter/material.dart';
 
 class PoliForm extends StatefulWidget {
@@ -9,6 +11,7 @@ class PoliForm extends StatefulWidget {
 
 class _PoliFormState extends State<PoliForm> {
   final _formkey = GlobalKey<FormState>();
+  final _namaPoliCtrl = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -19,16 +22,28 @@ class _PoliFormState extends State<PoliForm> {
           key: _formkey,
           child: Column(
             children: [
-              TextField(
-                decoration: const InputDecoration(labelText: "Nama Poli"),
-              ),
-              SizedBox(height: 20,),
-              ElevatedButton(onPressed: () {}, child: const Text("Simpan")),
-              
+              _fieldNamaPoli(), SizedBox(height: 20), _tombolSimpan()
             ],
           ),
         ),
       ),
     );
+  }
+
+  TextField _fieldNamaPoli() {
+    return TextField(
+      decoration: const InputDecoration(
+        labelText: "Nama Poli"
+      ), controller: _namaPoliCtrl,
+    );
+  }
+
+  Widget _tombolSimpan() {
+    return ElevatedButton(onPressed: () {
+      Poli poli = Poli(namaPoli: _namaPoliCtrl.text);
+      Navigator.pushReplacement(context, 
+          MaterialPageRoute(builder: (context) => PoliDetail(poli: poli)));
+    }, 
+    child: const Text("Simpan"));
   }
 }

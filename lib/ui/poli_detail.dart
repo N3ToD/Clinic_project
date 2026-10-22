@@ -1,3 +1,4 @@
+import 'package:clinic_project/ui/poli_update_form.dart';
 import 'package:flutter/material.dart';
 import '../model/poli.dart';
 
@@ -26,16 +27,40 @@ class _PoliDetailState extends State<PoliDetail> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
+              _tombolUbah(),
+              _tombolHapus(),
               ElevatedButton(onPressed: () {},
-              style: ElevatedButton.styleFrom(backgroundColor: Colors.green), 
-              child: Text("Ubah")), 
-              ElevatedButton(onPressed: () {}, 
-              style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
-               child: Text("Hapus")),
+              style: ElevatedButton.styleFrom(backgroundColor: const Color.fromARGB(255, 192, 0, 134), foregroundColor: Colors.yellow),
+               child: Text("Cetak"))
             ],
           )
         ]        
       ),
+    );
+  }
+  Widget _tombolUbah() {
+    return ElevatedButton(
+      onPressed: () {
+        Navigator.push(context, 
+        MaterialPageRoute(builder: (context) => PoliUpdateForm(poli: widget.poli)));
+      },
+      style: ElevatedButton.styleFrom(backgroundColor: Colors.green, foregroundColor: Colors.yellow),
+      child: Text("Ubah")
+    );
+  }
+
+  // Widget _tombolHapus() {
+  //   return ElevatedButton(
+  //     onPressed: () {},
+  //     style: ElevatedButton.styleFrom(backgroundColor: Colors.red, foregroundColor: Colors.yellow),
+  //     child: Text("Hapus")
+  //   );
+  // }
+  Widget _tombolHapus() {
+    return ElevatedButton(
+      onPressed: () {},
+                                                                  style: ElevatedButton.styleFrom(backgroundColor: Colors.red, foregroundColor: Colors.yellow),
+      child: Text("Hapus")
     );
   }
 }

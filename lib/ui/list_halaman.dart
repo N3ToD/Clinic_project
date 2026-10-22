@@ -1,6 +1,7 @@
 import 'package:clinic_project/ui/pasien_page.dart';
 import 'package:clinic_project/ui/pegawai_page.dart';
 import 'package:clinic_project/ui/poli_page.dart';
+
 import 'package:flutter/material.dart';
 
 
@@ -17,6 +18,7 @@ class _ListHalamanState extends State<ListHalaman> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text("Data Clinic")),
+
       body: ListView(
         children: [
           GestureDetector(

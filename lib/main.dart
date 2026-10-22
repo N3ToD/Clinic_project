@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'ui/list_halaman.dart';
+import 'ui/beranda.dart';
 
 void main() => runApp(MyApp());
 
@@ -11,7 +11,7 @@ class MyApp extends StatelessWidget {
     return const MaterialApp(
       title: 'Klinik APP',
       debugShowCheckedModeBanner: false,
-      home: ListHalaman(),
+      home: Beranda(),
     );
   }
 }
