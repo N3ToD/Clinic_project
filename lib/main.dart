@@ -1,17 +1,15 @@
+import 'package:clinic_project/helpers/user_info.dart';
+import 'package:clinic_project/ui/login.dart';
 import 'package:flutter/material.dart';
 import 'ui/beranda.dart';
 
-void main() => runApp(MyApp());
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return const MaterialApp(
-      title: 'Klinik APP',
-      debugShowCheckedModeBanner: false,
-      home: Beranda(),
-    );
-  }
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  var token = await UserInfo().getToken();
+  print(token);
+  runApp(MaterialApp(
+    debugShowCheckedModeBanner: false,
+    home: token == null ? Login() : Beranda(),
+  ));
 }

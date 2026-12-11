@@ -16,7 +16,9 @@ class Sidebar extends StatelessWidget {
         padding: EdgeInsets.zero,
         children: [
           UserAccountsDrawerHeader(
-            decoration: const BoxDecoration(color: Colors.blueAccent, gradient: LinearGradient(colors: [Colors.blueAccent, Color.fromARGB(255, 188, 234, 255)], begin: Alignment.topLeft, end: Alignment.bottomRight)),
+            decoration: const BoxDecoration(color: Colors.blueAccent, 
+            gradient: LinearGradient(colors: [Colors.blueAccent, Color.fromARGB(255, 188, 234, 255)], begin: Alignment.topLeft, 
+            end: Alignment.bottomRight)),
             accountName: Text("Admin", style:TextStyle(color: Colors.black),),
             accountEmail: Text("admin@adin.com", style:TextStyle(color: Colors.black),),
           ),
